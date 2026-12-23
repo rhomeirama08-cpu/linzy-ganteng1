@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080608">
+<title>ZY Game Space — Login</title>
+<style>
+:root{--red:#ff1530;--bg:#070608;--white:#f5f3f6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--white)}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#3a0710 0%,#15060a 34%,#070608 72%)}
+body:before{content:"";position:fixed;inset:-40%;background:conic-gradient(from 0deg,transparent 0 75%,#ff153018 80%,transparent 85%);animation:spin 18s linear infinite;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;background:linear-gradient(120deg,transparent 35%,#ff15300b 50%,transparent 65%);animation:scan 5s ease-in-out infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}} @keyframes scan{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
+.shell{position:relative;width:min(92vw,410px);padding:24px 24px 22px;border:1px solid #ff29484d;border-radius:28px;background:linear-gradient(155deg,#171317f2,#080709f5 65%);box-shadow:0 20px 80px #000,0 0 42px #ff153026;overflow:hidden;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}
+.logo-wrap{width:174px;height:174px;margin:0 auto 8px;position:relative;animation:float 4s ease-in-out infinite}
+.logo-wrap:after{content:"";position:absolute;inset:9%;border-radius:28%;box-shadow:0 0 28px #ff153077,0 0 70px #ff153033;animation:pulse 2.2s ease-in-out infinite;pointer-events:none}
+.logo{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 13px #ff153066);animation:logoIn 1.2s .15s both}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes logoIn{from{opacity:0;transform:scale(.65) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+h1{text-align:center;font-size:23px;letter-spacing:2.4px;margin:8px 0 5px;font-weight:900}h1 span{color:var(--red);text-shadow:0 0 16px #ff153088}
+.sub{text-align:center;color:#9d969d;font-size:11px;letter-spacing:2px;margin:0 0 24px}
+.field{margin:13px 0}label{display:block;font-size:11px;letter-spacing:1.5px;color:#b8aeb5;margin:0 0 8px 4px}
+.inputbox{display:flex;align-items:center;gap:10px;border:1px solid #ffffff1c;border-radius:13px;background:#0b0a0d;padding:0 14px;transition:.25s}
+.inputbox:focus-within{border-color:#ff2948;box-shadow:0 0 0 3px #ff153018,0 0 18px #ff15301c}
+.inputbox b{color:var(--red);font-size:17px}
+input{width:100%;height:48px;border:0;outline:0;background:transparent;color:white;font-size:14px}
+input::placeholder{color:#6f6870}
+.login{width:100%;height:51px;margin-top:17px;border:0;border-radius:13px;color:white;font-weight:900;font-size:14px;letter-spacing:2px;background:linear-gradient(100deg,#a90018,#ff1734 55%,#a90018);background-size:200% 100%;box-shadow:0 8px 24px #ff15303b;cursor:pointer;animation:buttonGlow 3s linear infinite}
+.login:active{transform:scale(.98)}
+@keyframes buttonGlow{to{background-position:200% 0}}
+.options{display:flex;justify-content:space-between;align-items:center;margin:13px 2px 0;font-size:11px;color:#aaa1a8}
+.options label{display:flex;align-items:center;gap:7px;margin:0;letter-spacing:0}
+.options input{width:14px;height:14px;accent-color:var(--red)}
+#msg{text-align:center;min-height:17px;color:#ff7182;font-size:11px;margin:10px 0 0}
+.foot{text-align:center;color:#625b62;font-size:10px;letter-spacing:1.5px;margin-top:17px}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="logo-wrap"><img class="logo" src="zy-gamespace-logo.png" alt="ZY Game Space logo"></div>
+  <h1>ZY <span>GAME SPACE</span></h1>
+  <p class="sub">LEVEL UP YOUR GAMING EXPERIENCE</p>
+  <form id="loginForm">
+    <div class="field">
+      <label for="username">USERNAME</label>
+      <div class="inputbox"><b>◈</b><input id="username" autocomplete="username" placeholder="Masukkan username" required></div>
+    </div>
+    <div class="field">
+      <label for="password">PASSWORD</label>
+      <div class="inputbox"><b>✦</b><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div>
+    </div>
+    <div class="options"><label><input type="checkbox" id="showPass"> Tampilkan password</label><span>SECURE LOGIN</span></div>
+    <button class="login" type="submit">LOGIN NOW　➜</button>
+    <p id="msg" aria-live="polite"></p>
+  </form>
+  <div class="foot">POWERED BY ZY GAMING</div>
+</main>
+<script>
+const pass=document.getElementById('password');
+document.getElementById('showPass').addEventListener('change',e=>pass.type=e.target.checked?'text':'password');
+document.getElementById('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const user=document.getElementById('username').value.trim();
+  document.getElementById('msg').textContent=user ? 'LOGIN DEMO BERHASIL — Selamat datang, '+user+'!' : 'Masukkan username.';
+});
+</script>
+</body>
+</html>
